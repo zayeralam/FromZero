@@ -1,22 +1,36 @@
 # FromZero — Build Your Own X Explorer
 
-A lightweight, responsive explorer for tutorials in [build-your-own-x](https://github.com/codecrafters-io/build-your-own-x).
+FromZero is a lightweight, responsive index for exploring hands-on tutorials from [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x).
 
-## Features
+## What it does
 
-- Live README retrieval with fallback branch.
-- Category navigation, language filters, search, alphabetical sorting and progressive rendering.
-- Refresh controls and keyboard shortcuts: **/** to focus search, **Escape** to clear.
-- Responsive layout, status announcements, loading/error states, and zero dependencies.
+- Fetches the upstream README at runtime, with a fallback branch.
+- Groups tutorials by category and detects likely implementation languages.
+- Supports combined text search, category and language filters, and A–Z / Z–A sorting.
+- Renders results progressively so large source indexes remain manageable.
+- Provides refresh, loading, empty, and failure states.
+- Keeps the last successfully loaded index visible if a later refresh fails.
+- Includes keyboard shortcuts: press / to focus search and Escape to clear it.
+- Uses no runtime dependencies.
 
 ## Run locally
 
-Open `index.html`, or run `python -m http.server 8000` and visit http://localhost:8000.
+Use a local HTTP server rather than opening the file directly:
+
+    python -m http.server 8000
+
+Then open http://localhost:8000.
+
+## Test
+
+The parser tests use only Node.js built-in modules:
+
+    node test-parser.js
 
 ## Deploy
 
-The workflow tests the parser and deploys to GitHub Pages on pushes to `main`. In repository Settings → Pages, choose **GitHub Actions** as the deployment source if needed.
+The GitHub Actions workflow runs the parser tests and deploys the repository to GitHub Pages after pushes to main. In repository Settings → Pages, select GitHub Actions as the deployment source if it is not already selected.
 
-## Data and limitations
+## Data source and limitations
 
-The source README is fetched at runtime; network connectivity is required. Language detection is heuristic and unknown languages may appear as **Not specified**.
+Tutorial metadata is parsed from the upstream README when the page loads, so an internet connection is required. Language detection is heuristic: a tutorial may be assigned the wrong language or appear as Not specified. FromZero is an independent explorer and is not affiliated with the upstream project.
